@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemini Nexus | Minimalist AI Chatbot</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <!-- Top Navigation -->
+            <header class="chat-header">
+                <div class="header-left">
+                    <div class="brand">
+                        <div class="brand-icon">
+                            <span class="icon-gradient"></span>
+                        </div>
+                        <h1>Gemini Nexus</h1>
+                    </div>
+                    <div class="model-badge-container">
+                        <div class="model-badge">
+                            <span class="badge-dot"></span>
+                            <span id="currentModelBadge">gemini-2.5-flash-lite</span>
+                        </div>
+                    </div>
+                    <div class="connection-status" id="connectionStatus">
+                        <span class="status-indicator warning"></span>
+                        <span class="status-text">Checking server...</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="icon-btn theme-btn" id="toggleThemeBtn" title="Toggle Theme">
+                        <i data-lucide="sun"></i>
+                    </button>
+                    <button class="icon-btn danger-btn" id="clearChatBtn" title="Clear Conversation">
+                        <i data-lucide="trash-2"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Conversation Display -->
+            <div class="messages-container" id="messagesContainer">
+                <!-- Welcome Screen -->
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-icon">
+                        <i data-lucide="sparkles"></i>
+                    </div>
+                    <h2>How can I assist you today?</h2>
+                    <p class="welcome-subtitle">Ask anything or select a prompt below to start designing, coding, or exploring.</p>
+                    
+                    <div class="suggestions-grid">
+                        <div class="suggestion-card" data-prompt="Explain quantum computing in simple terms for a child.">
+                            <div class="suggestion-header">
+                                <i data-lucide="atom" class="atom-icon"></i>
+                                <h3>Explain Complex Concepts</h3>
+                            </div>
+                            <p>"Explain quantum computing in simple terms..."</p>
+                        </div>
+                        <div class="suggestion-card" data-prompt="Write a Python script that scrapes headlines from a website.">
+                            <div class="suggestion-header">
+                                <i data-lucide="code-2" class="code-icon"></i>
+                                <h3>Write & Debug Code</h3>
+                            </div>
+                            <p>"Write a Python script that scrapes headlines..."</p>
+                        </div>
+                        <div class="suggestion-card" data-prompt="Draft a polite email to a client explaining that their project delivery is delayed by one week.">
+                            <div class="suggestion-header">
+                                <i data-lucide="pen-tool" class="pen-icon"></i>
+                                <h3>Draft Emails & Content</h3>
+                            </div>
+                            <p>"Draft a polite email to a client about a delay..."</p>
+                        </div>
+                        <div class="suggestion-card" data-prompt="Brainstorm 5 unique startup ideas in the renewable energy space.">
+                            <div class="suggestion-header">
+                                <i data-lucide="lightbulb" class="bulb-icon"></i>
+                                <h3>Brainstorm Ideas</h3>
+                            </div>
+                            <p>"Brainstorm 5 unique startup ideas..."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Messages populate here -->
+            </div>
+
+            <!-- Chat Inputs -->
+            <footer class="chat-input-container">
+                <form class="chat-input-form" id="chatInputForm">
+                    <div class="input-wrapper">
+                        <textarea id="userInput" placeholder="Ask Gemini..." rows="1" required></textarea>
+                        <div class="input-actions">
+                            <button type="submit" class="send-btn" id="sendBtn" title="Send Message">
+                                <i data-lucide="arrow-up"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                <div class="input-footer-text">
+                    Powered securely by Google Gemini 2.5 Flash-Lite. Responses may contain errors; verify critical information.
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- App Logic -->
+    <script src="/static/main.js"></script>
+</body>
+</html>

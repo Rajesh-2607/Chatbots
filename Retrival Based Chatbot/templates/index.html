@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local PDF Retrieval Chatbot | No LLM</title>
+    <meta name="description" content="A locally-running retrieval-based PDF chatbot powered by TF-IDF and Cosine Similarity. No LLMs. No API calls. Fully private.">
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar: Upload & Settings -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-brain-circuit logo-icon"></i>
+                    <span>Local PDF IR</span>
+                </div>
+                <p class="tagline">Local Retrieval chatbot (no LLM)</p>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3><i class="fa-solid fa-file-pdf"></i> Document Upload</h3>
+                <div id="drop-zone" class="upload-zone">
+                    <input type="file" id="file-input" accept=".pdf" hidden>
+                    <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+                    <p class="upload-text">Drag & drop your PDF here or <span class="browse-link">Browse</span></p>
+                    <p class="upload-subtext">Max size: 32MB</p>
+                </div>
+            </div>
+
+            <div id="document-info" class="sidebar-section hidden">
+                <h3><i class="fa-solid fa-circle-info"></i> Document Metadata</h3>
+                <div class="info-card">
+                    <div class="info-row">
+                        <span class="info-label">Filename:</span>
+                        <span id="meta-filename" class="info-value">document.pdf</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Pages:</span>
+                        <span id="meta-pages" class="info-value">0</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Indexed Chunks:</span>
+                        <span id="meta-chunks" class="info-value">0</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Status:</span>
+                        <span class="status-badge success"><i class="fa-solid fa-circle-check"></i> Ready</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3><i class="fa-solid fa-sliders"></i> Retrieval Config</h3>
+                <div class="config-control">
+                    <div class="slider-header">
+                        <label for="top-k-slider">Top-K Passages:</label>
+                        <span id="top-k-val">3</span>
+                    </div>
+                    <input type="range" id="top-k-slider" min="1" max="10" value="3" class="custom-range">
+                    <span class="config-desc">Number of matching paragraphs to extract for answering.</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <p>Powered by TF-IDF & Cosine Similarity</p>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-container">
+            <header class="chat-header">
+                <div class="chat-title-wrapper">
+                    <h2 id="chat-header-title">Ask Your Document</h2>
+                    <p id="chat-header-status">Please upload a PDF file to begin asking questions.</p>
+                </div>
+                <div class="controls">
+                    <button id="clear-chat" class="btn btn-icon" title="Clear Conversation">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div id="chat-history" class="chat-history">
+                <!-- Welcome greeting -->
+                <div class="message bot welcome-message">
+                    <div class="bot-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <h3>Welcome to Local PDF Searcher!</h3>
+                        <p>This is a purely retrieval-based chatbot. It works entirely locally and doesn't send your data to any generative LLM APIs.</p>
+                        <p><strong>How it works:</strong></p>
+                        <ul>
+                            <li>Upload your PDF on the sidebar.</li>
+                            <li>The backend parses the PDF page-by-page and splits it into overlapping context windows.</li>
+                            <li>A TF-IDF keyword indexing model is trained on the fly.</li>
+                            <li>When you ask a question, we compute cosine similarity to retrieve the most statistically matching passages from the document and return them with highlighting!</li>
+                        </ul>
+                        <p>To begin, drag & drop a PDF in the left panel.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-wrapper">
+                <form id="chat-form" class="chat-form">
+                    <input type="text" id="query-input" placeholder="Upload a PDF first to ask a question..." disabled autocomplete="off">
+                    <button type="submit" id="send-btn" class="btn btn-primary" disabled>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Spinner Modal for uploads -->
+    <div id="loader-overlay" class="loader-overlay hidden">
+        <div class="loader-spinner">
+            <div class="spinner-ring"></div>
+            <p id="loader-text">Extracting and indexing text. Please wait...</p>
+        </div>
+    </div>
+
+    <!-- Toast notification container (populated by JS) -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Script file -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
